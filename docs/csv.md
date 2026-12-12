@@ -124,8 +124,16 @@ Anything else in the metadata produces a
 [`csv-feature-unsupported`](error-reference.md#csv-feature-unsupported) warning
 in `setup.warnings`, rather than being ignored without a word. In particular,
 `required`, the datatype facets such as `minimum`, and the keys of the table
-schema are **not** checked. Put those constraints in the SHACL shapes, where
-they apply to every format of the data.
+schema are **not** checked. Put per-record constraints such as required fields
+and minimum values in the SHACL shapes, where they apply to every format.
+
+For uniqueness across rows, use a [cross-check](api.md#cross-checks) or check
+the source table separately. Keep one RDF node per row (for example, with
+`"aboutUrl": "#row-{_row}"`) so repeated keys remain visible to the cross-check.
+In this [four-row CSV](https://spreadsheettoapp.ai/examples/csv-permit-duplicate-id.csv),
+each row has exactly one text `permit_id`, so a per-row count and datatype
+check passes. A uniqueness check finds `0007` twice, even though `0007` and
+`7` remain distinct text values.
 
 ## Where this differs from plain CSVW
 
